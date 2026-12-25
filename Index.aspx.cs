@@ -1,5 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using myasp.DAL;
 using myasp.Models;
 using myasp.Services;
 
@@ -7,10 +12,12 @@ namespace myasp
 {
     public partial class Index : Page
     {
+        private UserInfo currentUser;
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            UserInfo user = UserSession.GetApprovedCurrentUser();
-            if (user == null)
+            currentUser = UserSession.GetApprovedCurrentUser();
+            if (currentUser == null)
             {
                 if (!IsPostBack)
                 {
@@ -20,21 +27,184 @@ namespace myasp
                 return;
             }
 
+            BindProfile();
+            BindWeather();
+
             if (!IsPostBack)
             {
-                profileAvatar.Src = ResolveUrl("~/" + UserSession.NormalizeAvatar(user.ImageUrl));
-                lblAccount.Text = Server.HtmlEncode(user.Account);
-                lblUserId.Text = user.Id.ToString();
-                lblRole.Text = user.IsManager ? "管理员" : "普通用户";
-                lblLoginCount.Text = user.LoginCount.ToString();
-                lblCreateTime.Text = user.CreateTime.HasValue ? user.CreateTime.Value.ToString("yyyy-MM-dd HH:mm") : "-";
+                int pageIndex;
+                if (int.TryParse(Request.QueryString["page"], out pageIndex) && pageIndex > 0)
+                {
+                    pager.CurrentPageIndex = pageIndex;
+                }
+
+                BindArticles();
             }
+        }
+
+        protected void rptArticles_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item && e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            var article = e.Item.DataItem as ArticleListItem;
+            if (article == null || currentUser == null)
+            {
+                return;
+            }
+
+            bool canManage = currentUser.IsManager || article.UserId == currentUser.Id;
+            var checkBox = e.Item.FindControl("chkSelect") as HtmlInputCheckBox;
+            var noPermission = e.Item.FindControl("spanNoPermission") as HtmlGenericControl;
+            var managePanel = e.Item.FindControl("pnlManage") as Panel;
+
+            if (checkBox != null)
+            {
+                checkBox.Visible = canManage;
+                checkBox.Value = article.Id.ToString();
+            }
+
+            if (noPermission != null)
+            {
+                noPermission.Visible = !canManage;
+            }
+
+            if (managePanel != null)
+            {
+                managePanel.Visible = canManage;
+            }
+        }
+
+        protected void pager_PageChanged(object sender, EventArgs e)
+        {
+            if (currentUser != null)
+            {
+                BindArticles();
+            }
+        }
+
+        protected void btnExecuteDelete_Click(object sender, EventArgs e)
+        {
+            if (currentUser == null)
+            {
+                return;
+            }
+
+            var ids = new List<int>();
+            string rawIds = hfDeleteIds.Value ?? string.Empty;
+            foreach (string part in rawIds.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                int id;
+                if (int.TryParse(part, out id) && id > 0)
+                {
+                    ids.Add(id);
+                }
+            }
+
+            hfDeleteIds.Value = string.Empty;
+            int skipped;
+            int deleted = new ArticleRepository().DeleteArticles(ids, currentUser.Id, currentUser.IsManager, out skipped);
+
+            if (deleted == 0 && skipped == 0)
+            {
+                ShowNotice("请先选择要删除的日志。", "notice-info");
+            }
+            else if (skipped > 0)
+            {
+                ShowNotice(string.Format("已删除 {0} 篇日志，另有 {1} 篇因无权限已跳过。", deleted, skipped), "notice-info");
+            }
+            else
+            {
+                ShowNotice(string.Format("已成功删除 {0} 篇日志及其评论、回复。", deleted), "notice-success");
+            }
+
+            BindArticles();
         }
 
         protected void btnLogout_Click(object sender, EventArgs e)
         {
             UserSession.SignOut();
             Response.Redirect("Login.aspx?signedOut=1", true);
+        }
+
+        protected string FormatSummary(string content)
+        {
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                return "（暂无内容摘要）";
+            }
+
+            string plain = Regex.Replace(content, "<[^>]+>", " ");
+            plain = System.Net.WebUtility.HtmlDecode(plain);
+            plain = Regex.Replace(plain, @"\s+", " ").Trim();
+            return plain.Length > 110 ? plain.Substring(0, 110) + "…" : plain;
+        }
+
+        protected string FormatTime(object value)
+        {
+            DateTime time;
+            return value != null && DateTime.TryParse(value.ToString(), out time)
+                ? time.ToString("yyyy-MM-dd HH:mm")
+                : "-";
+        }
+
+        private void BindProfile()
+        {
+            profileAvatar.Src = ResolveUrl("~/" + UserSession.NormalizeAvatar(currentUser.ImageUrl));
+            lblHeaderAccount.Text = Server.HtmlEncode(currentUser.Account);
+            lblAccount.Text = Server.HtmlEncode(currentUser.Account);
+            lblRole.Text = currentUser.IsManager ? "管理员" : "普通用户";
+            lblLoginCount.Text = currentUser.LoginCount.ToString();
+            lblCreateTime.Text = currentUser.CreateTime.HasValue
+                ? currentUser.CreateTime.Value.ToString("yyyy-MM-dd")
+                : "-";
+            lblPermissionHint.Text = currentUser.IsManager
+                ? "管理员可修改、删除全部日志"
+                : "你可以修改、删除自己发布的日志";
+        }
+
+        private void BindWeather()
+        {
+            WeatherInfo weather = WeatherService.GetWeather();
+            lblWeatherCity.Text = Server.HtmlEncode(weather.City);
+            lblWeatherTemp.Text = Server.HtmlEncode(weather.TemperatureText);
+            lblWeatherText.Text = Server.HtmlEncode(weather.WeatherText);
+            lblWeatherDate.Text = Server.HtmlEncode(weather.DateText);
+            lblWeatherUpdate.Text = Server.HtmlEncode(
+                weather.IsAvailable ? weather.UpdateTimeText : weather.Message);
+        }
+
+        private void BindArticles()
+        {
+            var repository = new ArticleRepository();
+            int total = repository.GetArticleCount();
+            pager.RecordCount = total;
+
+            int maxPage = Math.Max(1, pager.PageCount);
+            if (pager.CurrentPageIndex < 1)
+            {
+                pager.CurrentPageIndex = 1;
+            }
+            else if (pager.CurrentPageIndex > maxPage)
+            {
+                pager.CurrentPageIndex = maxPage;
+            }
+
+            int offset = (pager.CurrentPageIndex - 1) * pager.PageSize;
+            List<ArticleListItem> articles = repository.GetPagedArticles(offset, pager.PageSize);
+            rptArticles.DataSource = articles;
+            rptArticles.DataBind();
+            pnlEmpty.Visible = articles.Count == 0;
+            lblTotalCount.Text = total.ToString();
+        }
+
+        private void ShowNotice(string message, string cssClass)
+        {
+            pnlNotice.CssClass = "notice-bar " + cssClass;
+            lblNotice.Text = Server.HtmlEncode(message);
+            pnlNotice.Visible = true;
         }
     }
 }

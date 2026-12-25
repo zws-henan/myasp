@@ -1,0 +1,38 @@
+using System;
+
+namespace myasp.Models
+{
+    public class ArticleListItem
+    {
+        public int Id { get; set; }
+
+        public string Title { get; set; }
+
+        public string Content { get; set; }
+
+        public DateTime? CreateTime { get; set; }
+
+        public int ReadCount { get; set; }
+
+        public int UserId { get; set; }
+
+        public string AuthorAccount { get; set; }
+
+        public string AuthorAvatarUrl { get; set; }
+
+        public int CommentCount { get; set; }
+
+        public string AuthorDisplay
+        {
+            get
+            {
+                if (UserId == 0)
+                {
+                    return "系统发布";
+                }
+
+                return string.IsNullOrWhiteSpace(AuthorAccount) ? "未知用户" : AuthorAccount;
+            }
+        }
+    }
+}
