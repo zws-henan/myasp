@@ -193,7 +193,7 @@ namespace myasp
             }
 
             int offset = (pager.CurrentPageIndex - 1) * pager.PageSize;
-            List<ArticleListItem> articles = repository.GetPagedArticles(offset, pager.PageSize);
+            List<ArticleListItem> articles = repository.GetPagedArticles(offset, pager.PageSize, currentUser.Id);
             rptArticles.DataSource = articles;
             rptArticles.DataBind();
             pnlEmpty.Visible = articles.Count == 0;

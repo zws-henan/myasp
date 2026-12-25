@@ -23,11 +23,13 @@ namespace myasp.DAL
             }
         }
 
-        public List<ArticleListItem> GetPagedArticles(int offset, int pageSize)
+        public List<ArticleListItem> GetPagedArticles(int offset, int pageSize, int currentUserId = 0)
         {
             const string sql = @"SELECT a.id, a.title, a.content, a.create_time, IFNULL(a.read_count, 0) AS read_count,
+                                        IFNULL(a.likes, 0) AS likes_count,
                                         a.user_id, u.account AS author_account, u.img_url AS author_avatar,
-                                        (SELECT COUNT(1) FROM comment c WHERE c.article_id = a.id) AS comment_count
+                                        (SELECT COUNT(1) FROM comment c WHERE c.article_id = a.id) AS comment_count,
+                                        EXISTS (SELECT 1 FROM `likes` l WHERE l.article_id = a.id AND l.user_id = @currentUserId) AS is_liked
                                  FROM article a
                                  LEFT JOIN users u ON u.id = a.user_id
                                  ORDER BY a.create_time DESC, a.id DESC
@@ -36,20 +38,24 @@ namespace myasp.DAL
             {
                 command.Parameters.Add("@offset", MySqlDbType.Int32).Value = Math.Max(0, offset);
                 command.Parameters.Add("@pageSize", MySqlDbType.Int32).Value = pageSize;
+                command.Parameters.Add("@currentUserId", MySqlDbType.Int32).Value = currentUserId;
             });
         }
 
-        public ArticleListItem GetArticleById(int id)
+        public ArticleListItem GetArticleById(int id, int currentUserId = 0)
         {
             const string sql = @"SELECT a.id, a.title, a.content, a.create_time, IFNULL(a.read_count, 0) AS read_count,
+                                        IFNULL(a.likes, 0) AS likes_count,
                                         a.user_id, u.account AS author_account, u.img_url AS author_avatar,
-                                        (SELECT COUNT(1) FROM comment c WHERE c.article_id = a.id) AS comment_count
+                                        (SELECT COUNT(1) FROM comment c WHERE c.article_id = a.id) AS comment_count,
+                                        EXISTS (SELECT 1 FROM `likes` l WHERE l.article_id = a.id AND l.user_id = @currentUserId) AS is_liked
                                  FROM article a
                                  LEFT JOIN users u ON u.id = a.user_id
                                  WHERE a.id = @id LIMIT 1";
             List<ArticleListItem> items = QueryList(sql, command =>
             {
                 command.Parameters.Add("@id", MySqlDbType.Int32).Value = id;
+                command.Parameters.Add("@currentUserId", MySqlDbType.Int32).Value = currentUserId;
             });
             return items.Count > 0 ? items[0] : null;
         }
@@ -172,7 +178,9 @@ namespace myasp.DAL
                             UserId = reader["user_id"] == DBNull.Value ? 0 : Convert.ToInt32(reader["user_id"]),
                             AuthorAccount = reader["author_account"] == DBNull.Value ? string.Empty : Convert.ToString(reader["author_account"]),
                             AuthorAvatarUrl = reader["author_avatar"] == DBNull.Value ? string.Empty : Convert.ToString(reader["author_avatar"]),
-                            CommentCount = Convert.ToInt32(reader["comment_count"])
+                            CommentCount = Convert.ToInt32(reader["comment_count"]),
+                            LikesCount = Convert.ToInt32(reader["likes_count"]),
+                            IsLiked = Convert.ToBoolean(reader["is_liked"])
                         });
                     }
                 }

@@ -212,7 +212,7 @@ namespace myasp
 
         private void BindPageData()
         {
-            ArticleListItem article = new ArticleRepository().GetArticleById(currentArticleId);
+            ArticleListItem article = new ArticleRepository().GetArticleById(currentArticleId, currentUser.Id);
             if (article == null)
             {
                 ShowErrorState("该日志不存在或已被删除。");
@@ -239,6 +239,10 @@ namespace myasp
             lblTopCommentCount.Text = comments.Count.ToString();
             lblArticleTitle.Text = Server.HtmlEncode(article.Title);
             litArticleContent.Text = Server.HtmlEncode(article.Content ?? string.Empty);
+            btnLikeDetail.Attributes["data-article-id"] = article.Id.ToString();
+            btnLikeDetail.Attributes["class"] = "detail-like-btn js-like-btn" + (article.IsLiked ? " liked" : "");
+            litLikeLabel.Text = article.IsLiked ? "已点赞" : "点赞";
+            litLikeCount.Text = article.LikesCount.ToString();
             lblCommentCount.Text = comments.Count.ToString();
 
             rptComments.DataSource = comments;

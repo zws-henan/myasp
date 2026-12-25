@@ -82,6 +82,10 @@
     <Content Include="Reply.aspx" />
     <Content Include="Handlers\Captcha.ashx" />
     <Content Include="Handlers\CheckAccount.ashx" />
+    <Content Include="Handlers\ToggleLike.ashx" />
+    <Content Include="Database\AddLikes.sql" />
+    <Content Include="css\likes.css" />
+    <Content Include="js\likes.js" />
     <Content Include="css\auth.css" />
     <Content Include="css\index.css" />
     <Content Include="css\comment.css" />
@@ -101,6 +105,7 @@
     <Compile Include="DAL\UserRepository.cs" />
     <Compile Include="DAL\ArticleRepository.cs" />
     <Compile Include="DAL\CommentRepository.cs" />
+    <Compile Include="DAL\LikeRepository.cs" />
     <Compile Include="Services\SecurityHelper.cs" />
     <Compile Include="Services\UserSession.cs" />
     <Compile Include="Services\AvatarUploadHelper.cs" />
@@ -110,6 +115,9 @@
     </Compile>
     <Compile Include="Handlers\CheckAccount.ashx.cs">
       <DependentUpon>CheckAccount.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Handlers\ToggleLike.ashx.cs">
+      <DependentUpon>ToggleLike.ashx</DependentUpon>
     </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>

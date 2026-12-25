@@ -14,6 +14,9 @@ namespace myasp
         protected global::System.Web.UI.WebControls.Label lblTopCommentCount;
         protected global::System.Web.UI.WebControls.Label lblArticleTitle;
         protected global::System.Web.UI.WebControls.Literal litArticleContent;
+        protected global::System.Web.UI.HtmlControls.HtmlButton btnLikeDetail;
+        protected global::System.Web.UI.WebControls.Literal litLikeLabel;
+        protected global::System.Web.UI.WebControls.Literal litLikeCount;
         protected global::System.Web.UI.WebControls.TextBox txtComment;
         protected global::System.Web.UI.WebControls.Button btnPostComment;
         protected global::System.Web.UI.WebControls.Label lblCommentCount;

@@ -22,6 +22,10 @@ namespace myasp.Models
 
         public int CommentCount { get; set; }
 
+        public int LikesCount { get; set; }
+
+        public bool IsLiked { get; set; }
+
         public string AuthorDisplay
         {
             get

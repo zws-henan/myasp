@@ -8,6 +8,7 @@
     <title>日志详情与评论 - 日志发布系统</title>
     <link rel="stylesheet" href="css/index.css?v=3" />
     <link rel="stylesheet" href="css/comment.css?v=1" />
+    <link rel="stylesheet" href="css/likes.css?v=1" />
 </head>
 <body class="detail-page">
     <form id="detailForm" runat="server">
@@ -59,6 +60,10 @@
                     </div>
                     <h1 class="detail-title"><asp:Label ID="lblArticleTitle" runat="server" /></h1>
                     <div class="detail-content"><asp:Literal ID="litArticleContent" runat="server" /></div>
+                    <div class="detail-action-row">
+                        <button type="button" runat="server" id="btnLikeDetail" class="detail-like-btn js-like-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg><span class="like-label"><asp:Literal ID="litLikeLabel" runat="server" Text="点赞" /></span><span class="like-count"><asp:Literal ID="litLikeCount" runat="server" Text="0" /></span></button>
+                        <span class="like-hint">喜欢这篇日志就给作者点个赞吧（再次点击可取消）</span>
+                    </div>
                 </article>
 
                 <section id="commentEditor" class="panel-card comment-composer-card">
@@ -153,6 +158,7 @@
     </div>
 
     <script src="js/jquery.min.js"></script>
+    <script src="js/likes.js?v=1"></script>
     <script>
         (function ($) {
             function openReplyPopup(commentId, replyId) {

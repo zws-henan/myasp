@@ -7,7 +7,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>日志首页 - 日志发布系统</title>
-    <link rel="stylesheet" href="css/index.css?v=3" />
+    <link rel="stylesheet" href="css/index.css?v=4" />
+    <link rel="stylesheet" href="css/likes.css?v=1" />
 </head>
 <body class="home-page">
     <form id="homeForm" runat="server">
@@ -112,6 +113,7 @@
                                     <div class="meta-text">阅读 <%#: Eval("ReadCount") %> · 评论 <%#: Eval("CommentCount") %></div>
                                 </div>
                                 <div class="col-actions">
+                                    <button type="button" class="row-btn like-btn js-like-btn <%# (bool)Eval("IsLiked") ? "liked" : "" %>" data-article-id='<%# Eval("Id") %>'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg><span class="like-label"><%# (bool)Eval("IsLiked") ? "已点赞" : "点赞" %></span><span class="like-count"><%# Eval("LikesCount") %></span></button>
                                     <a class="row-btn view-btn" href='<%# "Comment.aspx?id=" + Eval("Id") %>'>查看</a>
                                     <asp:Panel ID="pnlManage" runat="server" CssClass="manage-actions">
                                         <a class="row-btn edit-btn" href='<%# "Publish.aspx?id=" + Eval("Id") %>'>修改</a>
@@ -165,6 +167,7 @@
     </div>
 
     <script src="js/jquery.min.js"></script>
+    <script src="js/likes.js?v=1"></script>
     <script>
         (function ($) {
             var pendingIds = [];
