@@ -88,6 +88,7 @@
     <Content Include="Handlers\Captcha.ashx" />
     <Content Include="Handlers\CheckAccount.ashx" />
     <Content Include="Handlers\ToggleLike.ashx" />
+    <Content Include="Handlers\AiChat.ashx" />
     <Content Include="Database\AddLikes.sql" />
     <Content Include="css\likes.css" />
     <Content Include="css\center.css" />
@@ -104,6 +105,12 @@
     <Content Include="js\region-cascader.js" />
     <Content Include="css\user-edit.css" />
     <Content Include="css\user-manage.css" />
+    <Content Include="css\publish.css" />
+    <Content Include="KindEditor\**\*" />
+    <Content Include="Handlers\KindEditorUpload.ashx" />
+    <Content Include="Controls\AiAssistant.ascx" />
+    <Content Include="css\ai-assistant.css" />
+    <Content Include="js\ai-assistant.js" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -123,6 +130,7 @@
     <Compile Include="Services\UserSession.cs" />
     <Compile Include="Services\AvatarUploadHelper.cs" />
     <Compile Include="Services\WeatherService.cs" />
+    <Compile Include="Services\VectorSyncHelper.cs" />
     <Compile Include="Handlers\Captcha.ashx.cs">
       <DependentUpon>Captcha.ashx</DependentUpon>
     </Compile>
@@ -131,6 +139,16 @@
     </Compile>
     <Compile Include="Handlers\ToggleLike.ashx.cs">
       <DependentUpon>ToggleLike.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Handlers\AiChat.ashx.cs">
+      <DependentUpon>AiChat.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Handlers\KindEditorUpload.ashx.cs">
+      <DependentUpon>KindEditorUpload.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AiAssistant.ascx.cs">
+      <DependentUpon>AiAssistant.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>

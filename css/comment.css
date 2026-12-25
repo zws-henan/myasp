@@ -110,9 +110,64 @@
 .detail-content {
     color: #334e68;
     font-size: 15px;
-    line-height: 1.95;
-    white-space: pre-wrap;
+    line-height: 1.9;
+    white-space: normal;
     word-break: break-word;
+}
+
+.detail-content p {
+    margin: 0 0 12px;
+}
+
+.detail-content p:last-child {
+    margin-bottom: 0;
+}
+
+.detail-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.detail-content a {
+    color: #008ec7;
+    text-decoration: underline;
+}
+
+.detail-content blockquote {
+    margin: 12px 0;
+    padding: 10px 16px;
+    border-left: 4px solid #00aeec;
+    background: #f5faff;
+    color: #4a657d;
+}
+
+.detail-content pre,
+.detail-content .ke-code {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f5f8fb;
+    border: 1px solid #e6eef5;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+.detail-content ul,
+.detail-content ol {
+    margin: 8px 0 12px 24px;
+}
+
+.detail-content table {
+    border-collapse: collapse;
+    max-width: 100%;
+}
+
+.detail-content td,
+.detail-content th {
+    border: 1px solid #dce6ef;
+    padding: 6px 10px;
 }
 
 .comment-composer-card {

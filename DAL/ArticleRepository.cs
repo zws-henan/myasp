@@ -4,6 +4,7 @@ using System.Configuration;
 using System.Data;
 using MySql.Data.MySqlClient;
 using myasp.Models;
+using myasp.Services;
 
 namespace myasp.DAL
 {
@@ -58,6 +59,47 @@ namespace myasp.DAL
                 command.Parameters.Add("@currentUserId", MySqlDbType.Int32).Value = currentUserId;
             });
             return items.Count > 0 ? items[0] : null;
+        }
+
+        public int CreateArticle(int userId, string title, string content)
+        {
+            const string sql = @"INSERT INTO article (title, content, create_time, read_count, likes, user_id)
+                                 VALUES (@title, @content, NOW(), 0, 0, @userId);
+                                 SELECT LAST_INSERT_ID();";
+            using (var connection = new MySqlConnection(connectionString))
+            using (var command = new MySqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@title", MySqlDbType.VarChar, 255).Value = title;
+                command.Parameters.Add("@content", MySqlDbType.Text).Value = content;
+                command.Parameters.Add("@userId", MySqlDbType.Int32).Value = userId;
+                connection.Open();
+                int newId = Convert.ToInt32(command.ExecuteScalar());
+                VectorSyncHelper.UpsertArticle(newId, title, content);
+                return newId;
+            }
+        }
+
+        public bool UpdateArticle(int articleId, int currentUserId, bool isManager, string title, string content)
+        {
+            const string sql = @"UPDATE article
+                                 SET title = @title, content = @content
+                                 WHERE id = @id AND (@isManager = 1 OR user_id = @currentUserId)";
+            using (var connection = new MySqlConnection(connectionString))
+            using (var command = new MySqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@title", MySqlDbType.VarChar, 255).Value = title;
+                command.Parameters.Add("@content", MySqlDbType.Text).Value = content;
+                command.Parameters.Add("@id", MySqlDbType.Int32).Value = articleId;
+                command.Parameters.Add("@currentUserId", MySqlDbType.Int32).Value = currentUserId;
+                command.Parameters.Add("@isManager", MySqlDbType.Int32).Value = isManager ? 1 : 0;
+                connection.Open();
+                bool updated = command.ExecuteNonQuery() == 1;
+                if (updated)
+                {
+                    VectorSyncHelper.UpsertArticle(articleId, title, content);
+                }
+                return updated;
+            }
         }
 
         public void IncrementReadCount(int articleId)
@@ -145,6 +187,7 @@ namespace myasp.DAL
                         }
 
                         transaction.Commit();
+                        VectorSyncHelper.DeleteArticles(authorizedIds);
                         return deleted;
                     }
                     catch

@@ -367,3 +367,9 @@ Uploads/
 
 # Local API keys
 appSettings.local.config
+
+# Python RAG service local environment / model weights / vector store
+agentDemo/.venv/
+agentDemo/.vscode/
+agentDemo/models/
+agentDemo/chroma_article_db/

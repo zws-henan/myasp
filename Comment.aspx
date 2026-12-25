@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>日志详情与评论 - 日志发布系统</title>
     <link rel="stylesheet" href="css/index.css?v=5" />
-    <link rel="stylesheet" href="css/comment.css?v=1" />
+    <link rel="stylesheet" href="css/comment.css?v=2" />
     <link rel="stylesheet" href="css/likes.css?v=1" />
 </head>
 <body class="detail-page">
@@ -244,5 +244,6 @@
             });
         }(jQuery));
     </script>
+    <ai:AiAssistant ID="aiAssistant" runat="server" />
 </body>
 </html>

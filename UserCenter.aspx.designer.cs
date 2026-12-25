@@ -3,6 +3,7 @@ namespace myasp
     public partial class UserCenter
     {
         protected global::System.Web.UI.WebControls.Label lblHeaderAccount;
+        protected global::myasp.Controls.AiAssistant aiAssistant;
         protected global::System.Web.UI.WebControls.Button btnLogout;
         protected global::System.Web.UI.HtmlControls.HtmlImage centerAvatar;
         protected global::System.Web.UI.WebControls.Label lblAccount;

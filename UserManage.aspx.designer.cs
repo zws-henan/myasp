@@ -3,6 +3,7 @@ namespace myasp
     public partial class UserManage
     {
         protected global::System.Web.UI.WebControls.Label lblHeaderAccount;
+        protected global::myasp.Controls.AiAssistant aiAssistant;
         protected global::System.Web.UI.WebControls.Button btnLogout;
         protected global::System.Web.UI.WebControls.Label lblTotalCount;
         protected global::System.Web.UI.WebControls.Label lblNormalCount;

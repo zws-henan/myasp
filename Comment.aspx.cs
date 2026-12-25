@@ -240,7 +240,7 @@ namespace myasp
             lblReadCount.Text = article.ReadCount.ToString();
             lblTopCommentCount.Text = comments.Count.ToString();
             lblArticleTitle.Text = Server.HtmlEncode(article.Title);
-            litArticleContent.Text = Server.HtmlEncode(article.Content ?? string.Empty);
+            litArticleContent.Text = SecurityHelper.FormatArticleBodyForDisplay(article.Content);
             btnLikeDetail.Attributes["data-article-id"] = article.Id.ToString();
             btnLikeDetail.Attributes["class"] = "detail-like-btn js-like-btn" + (article.IsLiked ? " liked" : "");
             litLikeLabel.Text = article.IsLiked ? "已点赞" : "点赞";

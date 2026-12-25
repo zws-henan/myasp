@@ -269,5 +269,6 @@
             });
         }(jQuery));
     </script>
+    <ai:AiAssistant ID="aiAssistant" runat="server" />
 </body>
 </html>

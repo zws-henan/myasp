@@ -5,6 +5,7 @@ namespace myasp
         protected global::System.Web.UI.WebControls.HyperLink hlUserCenter;
         protected global::System.Web.UI.WebControls.HyperLink hlUserManage;
         protected global::System.Web.UI.WebControls.Label lblHeaderAccount;
+        protected global::myasp.Controls.AiAssistant aiAssistant;
         protected global::System.Web.UI.WebControls.Button btnLogout;
         protected global::System.Web.UI.WebControls.Panel pnlNotice;
         protected global::System.Web.UI.WebControls.Label lblNotice;
