@@ -21,6 +21,7 @@
                 <nav class="header-nav">
                     <a class="nav-link" href="Index.aspx">日志首页</a>
                     <a class="nav-link" href="Publish.aspx">发布日志</a>
+                    <asp:HyperLink ID="hlUserCenter" runat="server" NavigateUrl="~/UserCenter.aspx" CssClass="nav-link" Text="个人中心" Visible="false" />
                 </nav>
                 <div class="header-user">
                     <span class="header-user-name"><asp:Label ID="lblHeaderAccount" runat="server" /></span>

@@ -80,11 +80,13 @@
     <Content Include="Publish.aspx" />
     <Content Include="Comment.aspx" />
     <Content Include="Reply.aspx" />
+    <Content Include="UserCenter.aspx" />
     <Content Include="Handlers\Captcha.ashx" />
     <Content Include="Handlers\CheckAccount.ashx" />
     <Content Include="Handlers\ToggleLike.ashx" />
     <Content Include="Database\AddLikes.sql" />
     <Content Include="css\likes.css" />
+    <Content Include="css\center.css" />
     <Content Include="js\likes.js" />
     <Content Include="css\auth.css" />
     <Content Include="css\index.css" />
@@ -102,10 +104,12 @@
     <Compile Include="Models\ArticleListItem.cs" />
     <Compile Include="Models\CommentItem.cs" />
     <Compile Include="Models\ReplyItem.cs" />
+    <Compile Include="Models\CenterItem.cs" />
     <Compile Include="DAL\UserRepository.cs" />
     <Compile Include="DAL\ArticleRepository.cs" />
     <Compile Include="DAL\CommentRepository.cs" />
     <Compile Include="DAL\LikeRepository.cs" />
+    <Compile Include="DAL\UserCenterRepository.cs" />
     <Compile Include="Services\SecurityHelper.cs" />
     <Compile Include="Services\UserSession.cs" />
     <Compile Include="Services\AvatarUploadHelper.cs" />
@@ -160,6 +164,13 @@
     </Compile>
     <Compile Include="Reply.aspx.designer.cs">
       <DependentUpon>Reply.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserCenter.aspx.cs">
+      <DependentUpon>UserCenter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserCenter.aspx.designer.cs">
+      <DependentUpon>UserCenter.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

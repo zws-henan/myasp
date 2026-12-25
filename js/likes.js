@@ -46,6 +46,7 @@
                 $buttons.toggleClass('liked', liked);
                 $buttons.find('.like-label').text(liked ? '已点赞' : '点赞');
                 $buttons.find('.like-count').text(res.likesCount);
+                $(document).trigger('like:changed', [res, articleId]);
             } else {
                 showLikeToast((res && res.message) || '点赞操作失败，请稍后重试。');
             }

@@ -37,6 +37,7 @@ namespace myasp
 
             hfArticleId.Value = currentArticleId.ToString();
             lblHeaderAccount.Text = Server.HtmlEncode(currentUser.Account);
+            hlUserCenter.Visible = !currentUser.IsManager;
 
             if (!IsPostBack)
             {
