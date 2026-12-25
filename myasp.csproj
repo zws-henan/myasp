@@ -81,6 +81,7 @@
     <Content Include="Comment.aspx" />
     <Content Include="Reply.aspx" />
     <Content Include="UserCenter.aspx" />
+    <Content Include="UserEdit.aspx" />
     <Content Include="Handlers\Captcha.ashx" />
     <Content Include="Handlers\CheckAccount.ashx" />
     <Content Include="Handlers\ToggleLike.ashx" />
@@ -96,6 +97,9 @@
     <Content Include="images\avatar-default.gif" />
     <Content Include="images\explorer.jpg" />
     <Content Include="js\jquery.min.js" />
+    <Content Include="js\area-data.js" />
+    <Content Include="js\region-cascader.js" />
+    <Content Include="css\user-edit.css" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -171,6 +175,13 @@
     </Compile>
     <Compile Include="UserCenter.aspx.designer.cs">
       <DependentUpon>UserCenter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserEdit.aspx.cs">
+      <DependentUpon>UserEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserEdit.aspx.designer.cs">
+      <DependentUpon>UserEdit.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

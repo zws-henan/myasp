@@ -33,7 +33,7 @@ namespace myasp.DAL
 
         public UserInfo GetUserByAccount(string account)
         {
-            const string sql = @"SELECT id, account, pwd, img_url, validate, login_count, create_time, manager
+            const string sql = @"SELECT id, account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, create_time, manager
                                  FROM users WHERE account = @account LIMIT 1";
             using (var connection = new MySqlConnection(connectionString))
             using (var command = new MySqlCommand(sql, connection))
@@ -49,7 +49,7 @@ namespace myasp.DAL
 
         public UserInfo GetUserById(int id)
         {
-            const string sql = @"SELECT id, account, pwd, img_url, validate, login_count, create_time, manager
+            const string sql = @"SELECT id, account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, create_time, manager
                                  FROM users WHERE id = @id LIMIT 1";
             using (var connection = new MySqlConnection(connectionString))
             using (var command = new MySqlCommand(sql, connection))
@@ -67,7 +67,7 @@ namespace myasp.DAL
         {
             const string checkSql = "SELECT id FROM users WHERE account = @account FOR UPDATE";
             const string insertSql = @"INSERT INTO users
-                (account, pwd, img_url, validate, login_count, create_time, manager)
+                (account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, create_time, manager)
                 VALUES (@account, @pwd, @imgUrl, 0, 0, NOW(), 0);
                 SELECT LAST_INSERT_ID();";
 
@@ -111,6 +111,29 @@ namespace myasp.DAL
             }
         }
 
+        public bool UpdateProfile(int userId, DateTime? birthday, string address, int sex,
+            string phone, string qq, string email, string imageUrl)
+        {
+            const string sql = @"UPDATE users
+                                 SET birthday = @birthday, address = @address, sex = @sex,
+                                     phone = @phone, qq = @qq, email = @email, img_url = @imgUrl
+                                 WHERE id = @id";
+            using (var connection = new MySqlConnection(connectionString))
+            using (var command = new MySqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@birthday", MySqlDbType.Date).Value = birthday.HasValue ? (object)birthday.Value : DBNull.Value;
+                command.Parameters.Add("@address", MySqlDbType.VarChar, 255).Value = string.IsNullOrEmpty(address) ? (object)DBNull.Value : address;
+                command.Parameters.Add("@sex", MySqlDbType.Int32).Value = sex;
+                command.Parameters.Add("@phone", MySqlDbType.VarChar, 255).Value = string.IsNullOrEmpty(phone) ? (object)DBNull.Value : phone;
+                command.Parameters.Add("@qq", MySqlDbType.VarChar, 255).Value = string.IsNullOrEmpty(qq) ? (object)DBNull.Value : qq;
+                command.Parameters.Add("@email", MySqlDbType.VarChar, 255).Value = string.IsNullOrEmpty(email) ? (object)DBNull.Value : email;
+                command.Parameters.Add("@imgUrl", MySqlDbType.VarChar, 255).Value = string.IsNullOrEmpty(imageUrl) ? (object)"images/avatar-default.gif" : imageUrl;
+                command.Parameters.Add("@id", MySqlDbType.Int32).Value = userId;
+                connection.Open();
+                return command.ExecuteNonQuery() == 1;
+            }
+        }
+
         public int IncrementLoginCount(int userId)
         {
             const string updateSql = "UPDATE users SET login_count = IFNULL(login_count, 0) + 1 WHERE id = @id";
@@ -141,6 +164,12 @@ namespace myasp.DAL
                 Account = Convert.ToString(record["account"]),
                 PasswordHash = Convert.ToString(record["pwd"]),
                 ImageUrl = record["img_url"] == DBNull.Value ? string.Empty : Convert.ToString(record["img_url"]),
+                Birthday = record["birthday"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(record["birthday"]),
+                Address = record["address"] == DBNull.Value ? string.Empty : Convert.ToString(record["address"]),
+                Sex = record["sex"] == DBNull.Value ? (int?)null : Convert.ToInt32(record["sex"]),
+                Phone = record["phone"] == DBNull.Value ? string.Empty : Convert.ToString(record["phone"]),
+                Qq = record["qq"] == DBNull.Value ? string.Empty : Convert.ToString(record["qq"]),
+                Email = record["email"] == DBNull.Value ? string.Empty : Convert.ToString(record["email"]),
                 Validate = record["validate"] == DBNull.Value ? 0 : Convert.ToInt32(record["validate"]),
                 LoginCount = record["login_count"] == DBNull.Value ? 0 : Convert.ToInt32(record["login_count"]),
                 CreateTime = record["create_time"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(record["create_time"]),

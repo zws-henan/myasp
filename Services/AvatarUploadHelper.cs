@@ -19,14 +19,14 @@ namespace myasp.Services
     {
         private const int MaxBytes = 2 * 1024 * 1024;
 
-        public static AvatarSaveResult SaveAvatar(HttpPostedFile file, string sitePhysicalPath)
+        public static AvatarSaveResult SaveAvatar(HttpPostedFile file, string sitePhysicalPath, string existingImageUrl = null)
         {
             if (file == null || file.ContentLength == 0)
             {
                 return new AvatarSaveResult
                 {
                     Success = true,
-                    RelativeUrl = UserSession.DefaultAvatar
+                    RelativeUrl = string.IsNullOrWhiteSpace(existingImageUrl) ? UserSession.DefaultAvatar : existingImageUrl
                 };
             }
 

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>日志首页 - 日志发布系统</title>
-    <link rel="stylesheet" href="css/index.css?v=4" />
+    <link rel="stylesheet" href="css/index.css?v=5" />
     <link rel="stylesheet" href="css/likes.css?v=1" />
 </head>
 <body class="home-page">
@@ -24,6 +24,7 @@
                     <asp:HyperLink ID="hlUserCenter" runat="server" NavigateUrl="~/UserCenter.aspx" CssClass="nav-link" Text="个人中心" Visible="false" />
                 </nav>
                 <div class="header-user">
+                    <a class="header-edit-link" href="UserEdit.aspx">修改资料</a>
                     <span class="header-user-name"><asp:Label ID="lblHeaderAccount" runat="server" /></span>
                     <asp:Button ID="btnLogout" runat="server" CssClass="header-logout" Text="退出登录" OnClick="btnLogout_Click" />
                 </div>

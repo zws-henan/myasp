@@ -7,9 +7,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>个人中心 - 日志发布系统</title>
-    <link rel="stylesheet" href="css/index.css?v=4" />
+    <link rel="stylesheet" href="css/index.css?v=5" />
     <link rel="stylesheet" href="css/likes.css?v=1" />
-    <link rel="stylesheet" href="css/center.css?v=1" />
+    <link rel="stylesheet" href="css/center.css?v=2" />
 </head>
 <body class="center-page">
     <form id="centerForm" runat="server">
@@ -39,6 +39,7 @@
                         <div class="center-name-row">
                             <h1><asp:Label ID="lblAccount" runat="server" /></h1>
                             <span class="normal-user-badge">普通用户</span>
+                            <a class="profile-edit-link" href="UserEdit.aspx">修改资料</a>
                         </div>
                         <p>在这里查看我的创作足迹、点赞记录和评论互动</p>
                         <div class="center-sub-meta">

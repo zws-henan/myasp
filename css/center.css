@@ -64,6 +64,20 @@
     font-weight: 600;
 }
 
+.profile-edit-link {
+    padding: 3px 10px;
+    border-radius: 6px;
+    color: #0094cf;
+    background: #f0faff;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.profile-edit-link:hover {
+    background: #e0f5fe;
+    text-decoration: none;
+}
+
 .center-profile-text > p {
     margin: 9px 0 14px;
     font-size: 13px;

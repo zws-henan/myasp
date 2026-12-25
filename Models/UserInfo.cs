@@ -12,6 +12,18 @@ namespace myasp.Models
 
         public string ImageUrl { get; set; }
 
+        public DateTime? Birthday { get; set; }
+
+        public string Address { get; set; }
+
+        public int? Sex { get; set; }
+
+        public string Phone { get; set; }
+
+        public string Qq { get; set; }
+
+        public string Email { get; set; }
+
         public int Validate { get; set; }
 
         public int LoginCount { get; set; }
