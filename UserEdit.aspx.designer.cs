@@ -3,6 +3,7 @@ namespace myasp
     public partial class UserEdit
     {
         protected global::System.Web.UI.WebControls.HyperLink hlUserCenter;
+        protected global::System.Web.UI.WebControls.HyperLink hlUserManage;
         protected global::System.Web.UI.WebControls.Label lblHeaderAccount;
         protected global::System.Web.UI.WebControls.Button btnLogout;
         protected global::System.Web.UI.WebControls.Panel pnlNotice;

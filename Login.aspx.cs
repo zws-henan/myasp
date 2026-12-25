@@ -75,7 +75,7 @@ namespace myasp
                 return;
             }
 
-            user.LoginCount = new UserRepository().IncrementLoginCount(user.Id);
+            user.LoginCount = new UserRepository().RecordLogin(user.Id);
             UserSession.SignIn(user, chkRemember.Checked);
 
             Response.Redirect(GetRedirectUrl(), false);

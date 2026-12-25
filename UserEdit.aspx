@@ -20,6 +20,7 @@
                 <nav class="header-nav">
                     <a class="nav-link" href="Index.aspx">日志首页</a>
                     <a class="nav-link" href="Publish.aspx">发布日志</a>
+                    <asp:HyperLink ID="hlUserManage" runat="server" NavigateUrl="~/UserManage.aspx" CssClass="nav-link" Text="用户管理" Visible="false" />
                     <asp:HyperLink ID="hlUserCenter" runat="server" NavigateUrl="~/UserCenter.aspx" CssClass="nav-link" Text="个人中心" Visible="false" />
                     <a class="nav-link active" href="UserEdit.aspx">修改资料</a>
                 </nav>

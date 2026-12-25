@@ -20,7 +20,7 @@ namespace myasp.Models
 
         public string AuthorDisplay
         {
-            get { return string.IsNullOrWhiteSpace(Account) ? "未知用户" : Account; }
+            get { return UserId == 0 ? "系统发布" : (string.IsNullOrWhiteSpace(Account) ? "用户已注销" : Account); }
         }
     }
 }

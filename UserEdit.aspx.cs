@@ -28,6 +28,7 @@ namespace myasp
 
             lblHeaderAccount.Text = Server.HtmlEncode(currentUser.Account);
             hlUserCenter.Visible = !currentUser.IsManager;
+            hlUserManage.Visible = currentUser.IsManager;
 
             if (!IsPostBack)
             {

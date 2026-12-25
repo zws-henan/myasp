@@ -28,6 +28,8 @@ namespace myasp.Models
 
         public int LoginCount { get; set; }
 
+        public DateTime? LastLoginTime { get; set; }
+
         public DateTime? CreateTime { get; set; }
 
         public int Manager { get; set; }

@@ -43,6 +43,10 @@ namespace myasp
                 {
                     ShowNotice("个人中心仅普通用户开放。", "notice-info");
                 }
+                else if (string.Equals(Request.QueryString["adminOnly"], "1", StringComparison.Ordinal))
+                {
+                    ShowNotice("用户管理页仅管理员可访问。", "notice-info");
+                }
             }
         }
 
@@ -165,6 +169,7 @@ namespace myasp
                 ? currentUser.CreateTime.Value.ToString("yyyy-MM-dd")
                 : "-";
             hlUserCenter.Visible = !currentUser.IsManager;
+            hlUserManage.Visible = currentUser.IsManager;
             lblPermissionHint.Text = currentUser.IsManager
                 ? "管理员可修改、删除全部日志"
                 : "你可以修改、删除自己发布的日志";

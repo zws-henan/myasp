@@ -35,7 +35,7 @@ namespace myasp.Models
                     return "系统发布";
                 }
 
-                return string.IsNullOrWhiteSpace(AuthorAccount) ? "未知用户" : AuthorAccount;
+                return string.IsNullOrWhiteSpace(AuthorAccount) ? "用户已注销" : AuthorAccount;
             }
         }
     }

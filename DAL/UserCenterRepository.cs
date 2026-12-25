@@ -58,7 +58,7 @@ namespace myasp.DAL
                 case "like":
                     sql = @"SELECT a.id AS article_id, 0 AS comment_id, a.title, a.content,
                                    a.create_time AS article_create_time, IFNULL(a.read_count, 0) AS read_count,
-                                   IFNULL(a.likes, 0) AS likes_count, u.account AS author_account, 1 AS is_liked,
+                                   IFNULL(a.likes, 0) AS likes_count, a.user_id AS author_user_id, u.account AS author_account, 1 AS is_liked,
                                    NULL AS my_comment_content, l.create_time AS action_time
                             FROM article a
                             INNER JOIN `likes` l ON l.article_id = a.id AND l.user_id = @userId
@@ -69,7 +69,7 @@ namespace myasp.DAL
                 case "comment":
                     sql = @"SELECT a.id AS article_id, c.id AS comment_id, a.title, a.content,
                                    a.create_time AS article_create_time, IFNULL(a.read_count, 0) AS read_count,
-                                   IFNULL(a.likes, 0) AS likes_count, u.account AS author_account,
+                                   IFNULL(a.likes, 0) AS likes_count, a.user_id AS author_user_id, u.account AS author_account,
                                    EXISTS (SELECT 1 FROM `likes` l2 WHERE l2.article_id = a.id AND l2.user_id = @userId) AS is_liked,
                                    c.content AS my_comment_content, c.create_time AS action_time
                             FROM article a
@@ -81,7 +81,7 @@ namespace myasp.DAL
                 default:
                     sql = @"SELECT a.id AS article_id, 0 AS comment_id, a.title, a.content,
                                    a.create_time AS article_create_time, IFNULL(a.read_count, 0) AS read_count,
-                                   IFNULL(a.likes, 0) AS likes_count, u.account AS author_account,
+                                   IFNULL(a.likes, 0) AS likes_count, a.user_id AS author_user_id, u.account AS author_account,
                                    EXISTS (SELECT 1 FROM `likes` l2 WHERE l2.article_id = a.id AND l2.user_id = @userId) AS is_liked,
                                    NULL AS my_comment_content, a.create_time AS action_time
                             FROM article a
@@ -116,6 +116,7 @@ namespace myasp.DAL
                             LikesCount = Convert.ToInt32(reader["likes_count"]),
                             IsLiked = Convert.ToBoolean(reader["is_liked"]),
                             AuthorAccount = reader["author_account"] == DBNull.Value ? string.Empty : Convert.ToString(reader["author_account"]),
+                            AuthorUserId = Convert.ToInt32(reader["author_user_id"]),
                             MyCommentContent = reader["my_comment_content"] == DBNull.Value ? string.Empty : Convert.ToString(reader["my_comment_content"]),
                             ActionTime = reader["action_time"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["action_time"])
                         });

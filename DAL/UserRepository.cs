@@ -33,7 +33,7 @@ namespace myasp.DAL
 
         public UserInfo GetUserByAccount(string account)
         {
-            const string sql = @"SELECT id, account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, create_time, manager
+            const string sql = @"SELECT id, account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, last_login_time, create_time, manager
                                  FROM users WHERE account = @account LIMIT 1";
             using (var connection = new MySqlConnection(connectionString))
             using (var command = new MySqlCommand(sql, connection))
@@ -49,7 +49,7 @@ namespace myasp.DAL
 
         public UserInfo GetUserById(int id)
         {
-            const string sql = @"SELECT id, account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, create_time, manager
+            const string sql = @"SELECT id, account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, last_login_time, create_time, manager
                                  FROM users WHERE id = @id LIMIT 1";
             using (var connection = new MySqlConnection(connectionString))
             using (var command = new MySqlCommand(sql, connection))
@@ -67,7 +67,7 @@ namespace myasp.DAL
         {
             const string checkSql = "SELECT id FROM users WHERE account = @account FOR UPDATE";
             const string insertSql = @"INSERT INTO users
-                (account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, create_time, manager)
+                (account, pwd, img_url, birthday, address, sex, phone, qq, email, validate, login_count, last_login_time, create_time, manager)
                 VALUES (@account, @pwd, @imgUrl, 0, 0, NOW(), 0);
                 SELECT LAST_INSERT_ID();";
 
@@ -134,9 +134,9 @@ namespace myasp.DAL
             }
         }
 
-        public int IncrementLoginCount(int userId)
+        public int RecordLogin(int userId)
         {
-            const string updateSql = "UPDATE users SET login_count = IFNULL(login_count, 0) + 1 WHERE id = @id";
+            const string updateSql = "UPDATE users SET login_count = IFNULL(login_count, 0) + 1, last_login_time = NOW() WHERE id = @id";
             const string querySql = "SELECT IFNULL(login_count, 0) FROM users WHERE id = @id";
 
             using (var connection = new MySqlConnection(connectionString))
@@ -172,6 +172,7 @@ namespace myasp.DAL
                 Email = record["email"] == DBNull.Value ? string.Empty : Convert.ToString(record["email"]),
                 Validate = record["validate"] == DBNull.Value ? 0 : Convert.ToInt32(record["validate"]),
                 LoginCount = record["login_count"] == DBNull.Value ? 0 : Convert.ToInt32(record["login_count"]),
+                LastLoginTime = record["last_login_time"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(record["last_login_time"]),
                 CreateTime = record["create_time"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(record["create_time"]),
                 Manager = record["manager"] == DBNull.Value ? 0 : Convert.ToInt32(record["manager"])
             };

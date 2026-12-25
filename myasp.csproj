@@ -82,6 +82,9 @@
     <Content Include="Reply.aspx" />
     <Content Include="UserCenter.aspx" />
     <Content Include="UserEdit.aspx" />
+    <Content Include="UserManage.aspx" />
+    <Content Include="Database\AddLastLoginTime.sql" />
+    <Content Include="Database\SeedUserManagementDemoUsers.sql" />
     <Content Include="Handlers\Captcha.ashx" />
     <Content Include="Handlers\CheckAccount.ashx" />
     <Content Include="Handlers\ToggleLike.ashx" />
@@ -100,6 +103,7 @@
     <Content Include="js\area-data.js" />
     <Content Include="js\region-cascader.js" />
     <Content Include="css\user-edit.css" />
+    <Content Include="css\user-manage.css" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -114,6 +118,7 @@
     <Compile Include="DAL\CommentRepository.cs" />
     <Compile Include="DAL\LikeRepository.cs" />
     <Compile Include="DAL\UserCenterRepository.cs" />
+    <Compile Include="DAL\UserManageRepository.cs" />
     <Compile Include="Services\SecurityHelper.cs" />
     <Compile Include="Services\UserSession.cs" />
     <Compile Include="Services\AvatarUploadHelper.cs" />
@@ -182,6 +187,13 @@
     </Compile>
     <Compile Include="UserEdit.aspx.designer.cs">
       <DependentUpon>UserEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserManage.aspx.cs">
+      <DependentUpon>UserManage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserManage.aspx.designer.cs">
+      <DependentUpon>UserManage.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

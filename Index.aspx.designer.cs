@@ -4,6 +4,7 @@ namespace myasp
     {
         protected global::System.Web.UI.WebControls.Label lblHeaderAccount;
         protected global::System.Web.UI.WebControls.Button btnLogout;
+        protected global::System.Web.UI.WebControls.HyperLink hlUserManage;
         protected global::System.Web.UI.WebControls.HyperLink hlUserCenter;
         protected global::System.Web.UI.HtmlControls.HtmlImage profileAvatar;
         protected global::System.Web.UI.WebControls.Label lblAccount;

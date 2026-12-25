@@ -22,13 +22,15 @@ namespace myasp.Models
 
         public string AuthorAccount { get; set; }
 
+        public int AuthorUserId { get; set; }
+
         public string MyCommentContent { get; set; }
 
         public DateTime? ActionTime { get; set; }
 
         public string AuthorDisplay
         {
-            get { return string.IsNullOrWhiteSpace(AuthorAccount) ? "系统发布" : AuthorAccount; }
+            get { return AuthorUserId == 0 ? "系统发布" : (string.IsNullOrWhiteSpace(AuthorAccount) ? "用户已注销" : AuthorAccount); }
         }
     }
 
