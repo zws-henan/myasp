@@ -112,6 +112,7 @@
     <Content Include="css\ai-assistant.css" />
     <Content Include="js\ai-assistant.js" />
     <Content Include="Web.config" />
+    <Content Include="appSettings.local.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />

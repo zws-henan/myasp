@@ -149,7 +149,7 @@ py -3.12 -m venv .venv
 
 ## 五、可选本地配置
 
-- **高德天气 Key**：项目用根目录的 `appSettings.local.config` 存放本地密钥（已加入 `.gitignore`，缺失时网站也能运行，只是天气模块不显示数据）。如需天气功能，在根目录新建 `appSettings.local.config`：
+- **高德天气 Key**：仓库根目录已附带 `appSettings.local.config`（内含演示用的高德 Web 服务 Key），`Web.config` 通过 `<appSettings file="appSettings.local.config">` 自动合并读取，**克隆拉下来无需任何配置即可显示天气**。若该 Key 过期、超额或你想换成自己的 Key，直接修改 `appSettings.local.config` 中的 `value` 即可：
   ```xml
   <?xml version="1.0" encoding="utf-8"?>
   <appSettings>

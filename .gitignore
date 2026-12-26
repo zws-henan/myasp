@@ -365,9 +365,6 @@ FodyWeavers.xsd
 # Runtime avatar uploads
 Uploads/
 
-# Local API keys
-appSettings.local.config
-
 # Python RAG service local environment / model weights / vector store
 agentDemo/.venv/
 agentDemo/.vscode/
