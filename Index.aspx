@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>日志首页 - 日志发布系统</title>
-    <link rel="stylesheet" href="css/index.css?v=5" />
+    <link rel="stylesheet" href="css/index.css?v=6" />
     <link rel="stylesheet" href="css/likes.css?v=1" />
 </head>
 <body class="home-page">
@@ -74,6 +74,23 @@
                     <span class="permission-hint"><asp:Label ID="lblPermissionHint" runat="server" /></span>
                 </div>
 
+                <div class="article-filter-bar">
+                    <label class="filter-label" for="<%= ddlCategoryFilter.ClientID %>">分类筛选</label>
+                    <asp:DropDownList ID="ddlCategoryFilter" runat="server" CssClass="filter-select">
+                        <asp:ListItem Value="" Text="全部分类" Selected="True" />
+                        <asp:ListItem Value="技术编程" Text="技术编程" />
+                        <asp:ListItem Value="校园学习" Text="校园学习" />
+                        <asp:ListItem Value="新闻资讯" Text="新闻资讯" />
+                        <asp:ListItem Value="文体生活" Text="文体生活" />
+                        <asp:ListItem Value="系统帮助" Text="系统帮助" />
+                    </asp:DropDownList>
+                    <label class="filter-label" for="txtKeyword">关键字</label>
+                    <asp:TextBox ID="txtKeyword" runat="server" ClientIDMode="Static" CssClass="filter-input" MaxLength="50" placeholder="输入标题或正文关键字" />
+                    <asp:Button ID="btnFilterSearch" runat="server" CssClass="filter-btn primary" Text="查询" OnClick="btnFilterSearch_Click" />
+                    <asp:Button ID="btnFilterReset" runat="server" CssClass="filter-btn" Text="重置" OnClick="btnFilterReset_Click" />
+                    <asp:Label ID="lblFilterTip" runat="server" CssClass="filter-tip" />
+                </div>
+
                 <asp:Panel ID="pnlNotice" runat="server" CssClass="notice-bar" Visible="false">
                     <asp:Label ID="lblNotice" runat="server" />
                 </asp:Panel>
@@ -106,6 +123,7 @@
                                 </div>
                                 <div class="col-main">
                                     <h3 class="article-title">
+                                        <span class="category-pill"><%#: Eval("Category") %></span>
                                         <a href='<%# "Comment.aspx?id=" + Eval("Id") %>'><%#: Eval("Title") %></a>
                                     </h3>
                                     <p class="article-summary"><%#: FormatSummary(Convert.ToString(Eval("Content"))) %></p>

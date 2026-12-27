@@ -22,6 +22,7 @@ namespace myasp
         protected global::System.Web.UI.WebControls.TextBox txtTitle;
         protected global::System.Web.UI.WebControls.TextBox txtContent;
         protected global::System.Web.UI.WebControls.HyperLink hlCancel;
+        protected global::System.Web.UI.WebControls.DropDownList ddlCategory;
         protected global::System.Web.UI.WebControls.Button btnSave;
         protected global::System.Web.UI.WebControls.HiddenField hfArticleId;
     }

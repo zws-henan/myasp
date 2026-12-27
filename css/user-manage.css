@@ -168,6 +168,159 @@
     padding: 0 24px;
 }
 
+.um-article-panel {
+    margin-top: 24px;
+    padding-bottom: 22px;
+}
+
+.um-art-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px 24px 14px;
+}
+
+.um-art-toolbar h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #1e3b54;
+}
+
+.um-art-toolbar p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #7c8ea0;
+}
+
+.um-art-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #4a647c;
+}
+
+.um-art-select {
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #d4e4f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f3d58;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.um-gv-wrap {
+    margin: 0 24px;
+    border: 1px solid #e6eef5;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.um-gv {
+    border-collapse: collapse;
+    min-width: 860px;
+}
+
+.um-gv th {
+    padding: 12px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e6edf4;
+    color: #5e7489;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.um-gv td {
+    padding: 12px;
+    border-bottom: 1px solid #eef3f7;
+    color: #334c63;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.um-gv tr:nth-child(even) td {
+    background: #fcfeff;
+}
+
+.um-gv tr:last-child td {
+    border-bottom: none;
+}
+
+.um-gv-link {
+    color: #1f3d58;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.um-gv-link:hover {
+    color: #00aeec;
+    text-decoration: underline;
+}
+
+.um-gv .um-gv-pager td {
+    background: #f8fcff;
+    text-align: center;
+    padding: 10px;
+}
+
+.um-gv-pager a,
+.um-gv-pager span {
+    display: inline-block;
+    margin: 0 3px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #4a647c;
+    text-decoration: none;
+}
+
+.um-gv-pager span {
+    background: #00aeec;
+    color: #fff;
+    font-weight: 600;
+}
+
+.um-dv-block {
+    margin: 20px 24px 0;
+}
+
+.um-dv-title {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a647c;
+}
+
+.um-dv {
+    border-collapse: collapse;
+    border: 1px solid #e6edf4;
+}
+
+.um-dv th {
+    padding: 10px 16px;
+    background: #f8fafc;
+    color: #5e7489;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    border: 1px solid #e6edf4;
+}
+
+.um-dv td {
+    padding: 10px 16px;
+    color: #00a3e8;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid #e6edf4;
+    text-align: left;
+}
+
 .um-table {
     width: 100%;
     min-width: 1180px;

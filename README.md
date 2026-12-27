@@ -22,7 +22,7 @@ ASP.NET Web Forms（.NET Framework 4.7.2）+ MySQL 的论坛系统，配套 Pyth
 | `agentDemo/models/` | `bge-small-zh-v1.5` 权重文件约 91MB，不适合放代码仓库 | 从 ModelScope / HuggingFace 下载一次（见下文） |
 | `agentDemo/chroma_article_db/` | 本地向量索引数据库，属于生成数据 | 首次启动脚本会自动调用 `/ingest` 从 MySQL 生成 |
 
-网站代码和 Python 源码（`agentDemo/api.py` 等）、依赖版本清单（`agentDemo/requirements.txt`）、完整数据库导出文件（`Database/full_schema_and_data.sql`）以及一键启动脚本均已包含在仓库中。
+网站代码和 Python 源码（`agentDemo/api.py` 等）、依赖版本清单（`agentDemo/requirements.txt`）、完整数据库导出文件（根目录 `database.sql`）以及一键启动脚本均已包含在仓库中。
 
 ## 三、环境准备
 
@@ -36,13 +36,15 @@ ASP.NET Web Forms（.NET Framework 4.7.2）+ MySQL 的论坛系统，配套 Pyth
 
 ### 1. 导入 MySQL 数据库
 
-`Database/full_schema_and_data.sql` 是完整的建库建表 + 数据导出文件（包含 `CREATE DATABASE IF NOT EXISTS articlesystem` 与 `USE articlesystem`，以及全部 5 张表 `article`、`comment`、`likes`、`reply`、`users` 和当前基础数据、3 篇 `admin` 说明文章）。
+根目录的 `database.sql` 是符合课程作业规范的完整一键建库脚本（文件头注释含测试账号说明；SQL 内含 `CREATE DATABASE IF NOT EXISTS articlesystem` 与 `USE articlesystem`），包含全部 5 张表（`article`、`comment`、`likes`、`reply`、`users`）的建表语句、主键、`likes` 唯一约束、**4 组外键关联**、`category` 分类字段，以及当前基础数据（60 篇文章、3 篇 `admin` 说明文章、演示用户等）。
 
 - **命令行导入**（在项目根目录执行）：
 
   ```powershell
-  mysql -uroot -p123456 --default-character-set=utf8mb4 < Database/full_schema_and_data.sql
+  mysql -uroot -p123456 --default-character-set=utf8mb4 < database.sql
   ```
+
+  > 已在旧版库上导入过数据的电脑，如需补加分类字段与外键，可执行 `Database/AddCategoryAndForeignKeys.sql`（迁移脚本只能执行一次，不要重复执行）。
 
   如果你的 root 密码不同，把 `-p123456` 换成你的密码。
 - **图形工具导入**：也可以用 Navicat / DataGrip / DBeaver 直接对数据库连接运行该 SQL 文件（文件内已含建库和 `USE`，导入时会重建这 5 张表，注意不要往已有同名表的重要数据上重复导入）。
@@ -180,7 +182,8 @@ myasp/
 ├── js/ai-assistant.js                         # 侧边栏交互、拖拽调宽、折叠与响应适配
 ├── Services/VectorSyncHelper.cs               # 日志增删改后调用向量库增量接口
 ├── DAL/ArticleRepository.cs                   # 文章数据访问（事务提交后触发向量同步）
-├── Database/full_schema_and_data.sql          # 完整数据库建表 + 数据导出脚本
+├── database.sql                               # 完整数据库一键建库脚本（含外键与测试账号说明）
+├── Database/                                  # 历次增量迁移 SQL（加外键与分类、加 likes 等）
 ├── start-rag.bat / start-rag.ps1              # 一键启动 RAG 服务脚本
 └── agentDemo/                                 # Python RAG 服务
     ├── api.py                                 # FastAPI 入口：/search、/ingest、/article/upsert、/article/delete

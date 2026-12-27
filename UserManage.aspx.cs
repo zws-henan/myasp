@@ -41,8 +41,23 @@ namespace myasp
             {
                 txtKeyword.Text = Request.QueryString["keyword"] ?? string.Empty;
                 BindPage();
+                BindArticleSection();
                 ShowQueryNotices();
             }
+        }
+
+        protected void ddlArticleCategory_Changed(object sender, EventArgs e)
+        {
+            if (currentUser == null) return;
+            gvArticles.PageIndex = 0;
+            BindArticleGrid();
+        }
+
+        protected void gvArticles_PageIndexChanging(object sender, GridViewPageEventArgs e)
+        {
+            if (currentUser == null) return;
+            gvArticles.PageIndex = e.NewPageIndex;
+            BindArticleGrid();
         }
 
         protected void rptUsers_ItemDataBound(object sender, RepeaterItemEventArgs e)
@@ -194,6 +209,23 @@ namespace myasp
 
             pnlEmpty.Visible = items.Count == 0;
             pagerWrap.Visible = total > pager.PageSize;
+        }
+
+        private void BindArticleSection()
+        {
+            BindArticleGrid();
+            var stats = new List<SiteStats> { new ArticleRepository().GetSiteStats() };
+            dvSiteStats.DataSource = stats;
+            dvSiteStats.DataBind();
+        }
+
+        private void BindArticleGrid()
+        {
+            string category = ddlArticleCategory.SelectedValue ?? string.Empty;
+            int currentUserId = currentUser != null ? currentUser.Id : 0;
+            List<ArticleListItem> articles = new ArticleRepository().GetPagedArticles(0, 500, currentUserId, category, null);
+            gvArticles.DataSource = articles;
+            gvArticles.DataBind();
         }
 
         private void ShowQueryNotices()

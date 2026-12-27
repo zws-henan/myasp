@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Data;
 using MySql.Data.MySqlClient;
 using myasp.Models;
 using myasp.Services;
@@ -13,30 +12,41 @@ namespace myasp.DAL
         private readonly string connectionString =
             ConfigurationManager.ConnectionStrings["ArticleSystem"].ConnectionString;
 
-        public int GetArticleCount()
+        public int GetArticleCount(string category = null, string keyword = null)
         {
-            const string sql = "SELECT COUNT(1) FROM article";
+            string whereSql = BuildFilterWhere(category, keyword, out List<MySqlParameter> filterParams);
+            const string selectPart = "SELECT COUNT(1) FROM article a";
             using (var connection = new MySqlConnection(connectionString))
-            using (var command = new MySqlCommand(sql, connection))
+            using (var command = new MySqlCommand(selectPart + whereSql, connection))
             {
+                if (filterParams.Count > 0)
+                {
+                    command.Parameters.AddRange(filterParams.ToArray());
+                }
                 connection.Open();
                 return Convert.ToInt32(command.ExecuteScalar());
             }
         }
 
-        public List<ArticleListItem> GetPagedArticles(int offset, int pageSize, int currentUserId = 0)
+        public List<ArticleListItem> GetPagedArticles(int offset, int pageSize, int currentUserId = 0, string category = null, string keyword = null)
         {
-            const string sql = @"SELECT a.id, a.title, a.content, a.create_time, IFNULL(a.read_count, 0) AS read_count,
-                                        IFNULL(a.likes, 0) AS likes_count,
-                                        a.user_id, u.account AS author_account, u.img_url AS author_avatar,
-                                        (SELECT COUNT(1) FROM comment c WHERE c.article_id = a.id) AS comment_count,
-                                        EXISTS (SELECT 1 FROM `likes` l WHERE l.article_id = a.id AND l.user_id = @currentUserId) AS is_liked
-                                 FROM article a
-                                 LEFT JOIN users u ON u.id = a.user_id
-                                 ORDER BY a.create_time DESC, a.id DESC
-                                 LIMIT @offset, @pageSize";
+            string whereSql = BuildFilterWhere(category, keyword, out List<MySqlParameter> filterParams);
+            string sql = @"SELECT a.id, a.title, a.category, a.content, a.create_time, IFNULL(a.read_count, 0) AS read_count,
+                                  IFNULL(a.likes, 0) AS likes_count,
+                                  a.user_id, u.account AS author_account, u.img_url AS author_avatar,
+                                  (SELECT COUNT(1) FROM comment c WHERE c.article_id = a.id) AS comment_count,
+                                  EXISTS (SELECT 1 FROM `likes` l WHERE l.article_id = a.id AND l.user_id = @currentUserId) AS is_liked
+                           FROM article a
+                           LEFT JOIN users u ON u.id = a.user_id" +
+                           whereSql +
+                           @" ORDER BY a.create_time DESC, a.id DESC
+                              LIMIT @offset, @pageSize";
             return QueryList(sql, command =>
             {
+                if (filterParams.Count > 0)
+                {
+                    command.Parameters.AddRange(filterParams.ToArray());
+                }
                 command.Parameters.Add("@offset", MySqlDbType.Int32).Value = Math.Max(0, offset);
                 command.Parameters.Add("@pageSize", MySqlDbType.Int32).Value = pageSize;
                 command.Parameters.Add("@currentUserId", MySqlDbType.Int32).Value = currentUserId;
@@ -45,7 +55,7 @@ namespace myasp.DAL
 
         public ArticleListItem GetArticleById(int id, int currentUserId = 0)
         {
-            const string sql = @"SELECT a.id, a.title, a.content, a.create_time, IFNULL(a.read_count, 0) AS read_count,
+            const string sql = @"SELECT a.id, a.title, a.category, a.content, a.create_time, IFNULL(a.read_count, 0) AS read_count,
                                         IFNULL(a.likes, 0) AS likes_count,
                                         a.user_id, u.account AS author_account, u.img_url AS author_avatar,
                                         (SELECT COUNT(1) FROM comment c WHERE c.article_id = a.id) AS comment_count,
@@ -61,15 +71,16 @@ namespace myasp.DAL
             return items.Count > 0 ? items[0] : null;
         }
 
-        public int CreateArticle(int userId, string title, string content)
+        public int CreateArticle(int userId, string title, string content, string category = null)
         {
-            const string sql = @"INSERT INTO article (title, content, create_time, read_count, likes, user_id)
-                                 VALUES (@title, @content, NOW(), 0, 0, @userId);
+            const string sql = @"INSERT INTO article (title, category, content, create_time, read_count, likes, user_id)
+                                 VALUES (@title, @category, @content, NOW(), 0, 0, @userId);
                                  SELECT LAST_INSERT_ID();";
             using (var connection = new MySqlConnection(connectionString))
             using (var command = new MySqlCommand(sql, connection))
             {
                 command.Parameters.Add("@title", MySqlDbType.VarChar, 255).Value = title;
+                command.Parameters.Add("@category", MySqlDbType.VarChar, 50).Value = ArticleCategories.Normalize(category);
                 command.Parameters.Add("@content", MySqlDbType.Text).Value = content;
                 command.Parameters.Add("@userId", MySqlDbType.Int32).Value = userId;
                 connection.Open();
@@ -79,15 +90,16 @@ namespace myasp.DAL
             }
         }
 
-        public bool UpdateArticle(int articleId, int currentUserId, bool isManager, string title, string content)
+        public bool UpdateArticle(int articleId, int currentUserId, bool isManager, string title, string content, string category = null)
         {
             const string sql = @"UPDATE article
-                                 SET title = @title, content = @content
+                                 SET title = @title, category = @category, content = @content
                                  WHERE id = @id AND (@isManager = 1 OR user_id = @currentUserId)";
             using (var connection = new MySqlConnection(connectionString))
             using (var command = new MySqlCommand(sql, connection))
             {
                 command.Parameters.Add("@title", MySqlDbType.VarChar, 255).Value = title;
+                command.Parameters.Add("@category", MySqlDbType.VarChar, 50).Value = ArticleCategories.Normalize(category);
                 command.Parameters.Add("@content", MySqlDbType.Text).Value = content;
                 command.Parameters.Add("@id", MySqlDbType.Int32).Value = articleId;
                 command.Parameters.Add("@currentUserId", MySqlDbType.Int32).Value = currentUserId;
@@ -174,6 +186,15 @@ namespace myasp.DAL
                             deleteComments.ExecuteNonQuery();
                         }
 
+                        string inLike = BuildParameters(authorizedIds, "lik", out List<MySqlParameter> likeParams);
+                        using (var deleteLikes = new MySqlCommand(
+                            "DELETE FROM `likes` WHERE article_id IN (" + inLike + ")",
+                            connection, transaction))
+                        {
+                            deleteLikes.Parameters.AddRange(likeParams.ToArray());
+                            deleteLikes.ExecuteNonQuery();
+                        }
+
                         string inArticle = BuildParameters(authorizedIds, "art", out List<MySqlParameter> artParams);
                         int deleted;
                         using (var deleteArticles = new MySqlCommand(
@@ -199,6 +220,52 @@ namespace myasp.DAL
             }
         }
 
+        public SiteStats GetSiteStats()
+        {
+            const string sql = @"SELECT (SELECT COUNT(1) FROM article) AS article_count,
+                                        (SELECT COUNT(1) FROM users) AS user_count,
+                                        (SELECT COUNT(1) FROM comment) AS comment_count,
+                                        (SELECT COUNT(1) FROM `likes`) AS like_count";
+            using (var connection = new MySqlConnection(connectionString))
+            using (var command = new MySqlCommand(sql, connection))
+            {
+                connection.Open();
+                using (var reader = command.ExecuteReader())
+                {
+                    reader.Read();
+                    return new SiteStats
+                    {
+                        ArticleCount = Convert.ToInt32(reader["article_count"]),
+                        UserCount = Convert.ToInt32(reader["user_count"]),
+                        CommentCount = Convert.ToInt32(reader["comment_count"]),
+                        LikeCount = Convert.ToInt32(reader["like_count"])
+                    };
+                }
+            }
+        }
+
+        private static string BuildFilterWhere(string category, string keyword, out List<MySqlParameter> filterParams)
+        {
+            var clauses = new List<string>();
+            filterParams = new List<MySqlParameter>();
+
+            string cat = (category ?? string.Empty).Trim();
+            if (cat.Length > 0)
+            {
+                clauses.Add("a.category = @catFilter");
+                filterParams.Add(new MySqlParameter("@catFilter", MySqlDbType.VarChar, 50) { Value = cat });
+            }
+
+            string kw = (keyword ?? string.Empty).Trim();
+            if (kw.Length > 0)
+            {
+                clauses.Add("(a.title LIKE @kwFilter OR a.content LIKE @kwFilter)");
+                filterParams.Add(new MySqlParameter("@kwFilter", MySqlDbType.VarChar, 110) { Value = "%" + kw + "%" });
+            }
+
+            return clauses.Count == 0 ? string.Empty : " WHERE " + string.Join(" AND ", clauses.ToArray());
+        }
+
         private List<ArticleListItem> QueryList(string sql, Action<MySqlCommand> addParameters)
         {
             var result = new List<ArticleListItem>();
@@ -215,6 +282,7 @@ namespace myasp.DAL
                         {
                             Id = Convert.ToInt32(reader["id"]),
                             Title = reader["title"] == DBNull.Value ? string.Empty : Convert.ToString(reader["title"]),
+                            Category = reader["category"] == DBNull.Value ? string.Empty : Convert.ToString(reader["category"]),
                             Content = reader["content"] == DBNull.Value ? string.Empty : Convert.ToString(reader["content"]),
                             CreateTime = reader["create_time"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["create_time"]),
                             ReadCount = Convert.ToInt32(reader["read_count"]),

@@ -22,6 +22,11 @@ namespace myasp
         protected global::System.Web.UI.WebControls.Panel pnlNotice;
         protected global::System.Web.UI.WebControls.Label lblNotice;
         protected global::Wuqi.Webdiyer.AspNetPager pager;
+        protected global::System.Web.UI.WebControls.DropDownList ddlCategoryFilter;
+        protected global::System.Web.UI.WebControls.TextBox txtKeyword;
+        protected global::System.Web.UI.WebControls.Button btnFilterSearch;
+        protected global::System.Web.UI.WebControls.Button btnFilterReset;
+        protected global::System.Web.UI.WebControls.Label lblFilterTip;
         protected global::System.Web.UI.WebControls.Repeater rptArticles;
         protected global::System.Web.UI.WebControls.Panel pnlEmpty;
         protected global::System.Web.UI.WebControls.HiddenField hfDeleteIds;

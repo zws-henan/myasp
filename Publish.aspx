@@ -8,7 +8,7 @@
     <title>发布日志 - 日志发布系统</title>
     <link rel="stylesheet" href="css/index.css?v=5" />
     <link rel="stylesheet" href="KindEditor/themes/default/default.css" />
-    <link rel="stylesheet" href="css/publish.css?v=1" />
+    <link rel="stylesheet" href="css/publish.css?v=2" />
 </head>
 <body class="publish-page">
     <form id="publishForm" runat="server">
@@ -55,6 +55,20 @@
                 </asp:Panel>
 
                 <asp:Panel ID="pnlEditorForm" runat="server" CssClass="publish-body">
+                    <div class="publish-field">
+                        <div class="publish-label-row">
+                            <label for="<%= ddlCategory.ClientID %>" class="publish-label">日志分类</label>
+                            <span class="publish-counter">用于首页分类筛选与检索归类</span>
+                        </div>
+                        <asp:DropDownList ID="ddlCategory" runat="server" ClientIDMode="Static" CssClass="publish-category-select">
+                            <asp:ListItem Value="技术编程" Text="技术编程" Selected="True" />
+                            <asp:ListItem Value="校园学习" Text="校园学习" />
+                            <asp:ListItem Value="新闻资讯" Text="新闻资讯" />
+                            <asp:ListItem Value="文体生活" Text="文体生活" />
+                            <asp:ListItem Value="系统帮助" Text="系统帮助" />
+                        </asp:DropDownList>
+                    </div>
+
                     <div class="publish-field">
                         <div class="publish-label-row">
                             <label for="<%= txtTitle.ClientID %>" class="publish-label">日志标题</label>

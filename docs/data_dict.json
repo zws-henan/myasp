@@ -1,0 +1,280 @@
+{
+  "table_cn": {
+    "users": "用户表",
+    "article": "日志表",
+    "comment": "评论表",
+    "reply": "回复表",
+    "likes": "点赞表"
+  },
+  "tables": {
+    "users": [
+      {
+        "col": "id",
+        "type": "int",
+        "nullable": "否",
+        "key": "PK主键",
+        "desc": "主键ID，自增"
+      },
+      {
+        "col": "account",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "登录账号（姓名）"
+      },
+      {
+        "col": "pwd",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "密码MD5哈希值（32位十六进制）"
+      },
+      {
+        "col": "birthday",
+        "type": "date",
+        "nullable": "是",
+        "key": "—",
+        "desc": "出生日期"
+      },
+      {
+        "col": "address",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "所在省市区"
+      },
+      {
+        "col": "sex",
+        "type": "int",
+        "nullable": "是",
+        "key": "—",
+        "desc": "性别（0男，1女，其他未知）"
+      },
+      {
+        "col": "img_url",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "头像相对路径"
+      },
+      {
+        "col": "phone",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "联系电话"
+      },
+      {
+        "col": "qq",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "QQ号码"
+      },
+      {
+        "col": "email",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "电子邮箱"
+      },
+      {
+        "col": "validate",
+        "type": "int",
+        "nullable": "是",
+        "key": "—",
+        "desc": "审核状态（1已审核，0待审核）"
+      },
+      {
+        "col": "login_count",
+        "type": "int",
+        "nullable": "是",
+        "key": "—",
+        "desc": "累计登录次数"
+      },
+      {
+        "col": "last_login_time",
+        "type": "datetime",
+        "nullable": "是",
+        "key": "—",
+        "desc": "最后登录时间"
+      },
+      {
+        "col": "create_time",
+        "type": "datetime",
+        "nullable": "是",
+        "key": "—",
+        "desc": "创建/发布时间"
+      },
+      {
+        "col": "manager",
+        "type": "int",
+        "nullable": "是",
+        "key": "—",
+        "desc": "角色标识（0普通用户，1管理员）"
+      }
+    ],
+    "article": [
+      {
+        "col": "id",
+        "type": "int",
+        "nullable": "否",
+        "key": "PK主键",
+        "desc": "主键ID，自增"
+      },
+      {
+        "col": "title",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "日志标题"
+      },
+      {
+        "col": "category",
+        "type": "varchar(50)",
+        "nullable": "否",
+        "key": "默认值:技术编程",
+        "desc": "日志分类（5类下拉选择）"
+      },
+      {
+        "col": "content",
+        "type": "text",
+        "nullable": "是",
+        "key": "—",
+        "desc": "正文内容"
+      },
+      {
+        "col": "create_time",
+        "type": "datetime",
+        "nullable": "是",
+        "key": "—",
+        "desc": "创建/发布时间"
+      },
+      {
+        "col": "read_count",
+        "type": "int",
+        "nullable": "是",
+        "key": "—",
+        "desc": "阅读量计数"
+      },
+      {
+        "col": "likes",
+        "type": "int",
+        "nullable": "否",
+        "key": "默认值:0",
+        "desc": "日志点赞数冗余计数"
+      },
+      {
+        "col": "user_id",
+        "type": "int",
+        "nullable": "是",
+        "key": "作者逻辑外键→users.id（非物理FK）",
+        "desc": "关联用户ID"
+      }
+    ],
+    "comment": [
+      {
+        "col": "id",
+        "type": "int",
+        "nullable": "否",
+        "key": "PK主键",
+        "desc": "主键ID，自增"
+      },
+      {
+        "col": "user_id",
+        "type": "int",
+        "nullable": "是",
+        "key": "作者逻辑外键→users.id（非物理FK）",
+        "desc": "关联用户ID"
+      },
+      {
+        "col": "content",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "正文内容"
+      },
+      {
+        "col": "create_time",
+        "type": "datetime",
+        "nullable": "是",
+        "key": "—",
+        "desc": "创建/发布时间"
+      },
+      {
+        "col": "article_id",
+        "type": "int",
+        "nullable": "是",
+        "key": "FK外键→article.id（删除级联CASCADE）",
+        "desc": "关联日志ID"
+      }
+    ],
+    "reply": [
+      {
+        "col": "id",
+        "type": "int",
+        "nullable": "否",
+        "key": "PK主键",
+        "desc": "主键ID，自增"
+      },
+      {
+        "col": "content",
+        "type": "varchar(255)",
+        "nullable": "是",
+        "key": "—",
+        "desc": "正文内容"
+      },
+      {
+        "col": "user_id",
+        "type": "int",
+        "nullable": "是",
+        "key": "作者逻辑外键→users.id（非物理FK）",
+        "desc": "关联用户ID"
+      },
+      {
+        "col": "comment_id",
+        "type": "int",
+        "nullable": "是",
+        "key": "FK外键→comment.id（删除级联CASCADE）",
+        "desc": "关联评论ID"
+      },
+      {
+        "col": "create_time",
+        "type": "datetime",
+        "nullable": "是",
+        "key": "—",
+        "desc": "创建/发布时间"
+      }
+    ],
+    "likes": [
+      {
+        "col": "id",
+        "type": "int",
+        "nullable": "否",
+        "key": "PK主键",
+        "desc": "主键ID，自增"
+      },
+      {
+        "col": "user_id",
+        "type": "int",
+        "nullable": "是",
+        "key": "FK外键→users.id（删除级联CASCADE）；联合唯一约束uk_likes_user_article",
+        "desc": "关联用户ID"
+      },
+      {
+        "col": "article_id",
+        "type": "int",
+        "nullable": "是",
+        "key": "FK外键→article.id（删除级联CASCADE）；联合唯一约束uk_likes_user_article",
+        "desc": "关联日志ID"
+      },
+      {
+        "col": "create_time",
+        "type": "datetime",
+        "nullable": "是",
+        "key": "—",
+        "desc": "创建/发布时间"
+      }
+    ]
+  }
+}

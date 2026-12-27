@@ -17,6 +17,9 @@ namespace myasp
         protected global::System.Web.UI.WebControls.HyperLink hlClearSearch;
         protected global::System.Web.UI.WebControls.Panel pnlNotice;
         protected global::System.Web.UI.WebControls.Label lblNotice;
+        protected global::System.Web.UI.WebControls.DropDownList ddlArticleCategory;
+        protected global::System.Web.UI.WebControls.GridView gvArticles;
+        protected global::System.Web.UI.WebControls.DetailsView dvSiteStats;
         protected global::System.Web.UI.WebControls.Repeater rptUsers;
         protected global::System.Web.UI.WebControls.Panel pnlEmpty;
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl pagerWrap;

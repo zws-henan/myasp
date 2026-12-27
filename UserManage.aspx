@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>用户管理 - 日志发布系统</title>
     <link rel="stylesheet" href="css/index.css?v=5" />
-    <link rel="stylesheet" href="css/user-manage.css?v=1" />
+    <link rel="stylesheet" href="css/user-manage.css?v=2" />
 </head>
 <body class="um-page">
     <form id="umForm" runat="server">
@@ -173,6 +173,63 @@
                             ShowPrevNext="True"
                             OnPageChanged="pager_PageChanged" />
                     </div>
+                </div>
+            </section>
+
+            <section class="panel-card um-panel um-article-panel">
+                <div class="um-art-toolbar">
+                    <div>
+                        <h2>日志内容管理</h2>
+                        <p>管理员可查看与修改全站日志（GridView 数据绑定展示，点击标题查看详情）</p>
+                    </div>
+                    <div class="um-art-filter">
+                        <label for="<%= ddlArticleCategory.ClientID %>">按分类筛选</label>
+                        <asp:DropDownList ID="ddlArticleCategory" runat="server" AutoPostBack="True" OnSelectedIndexChanged="ddlArticleCategory_Changed" CssClass="um-art-select">
+                            <asp:ListItem Value="" Text="全部分类" Selected="True" />
+                            <asp:ListItem Value="技术编程" Text="技术编程" />
+                            <asp:ListItem Value="校园学习" Text="校园学习" />
+                            <asp:ListItem Value="新闻资讯" Text="新闻资讯" />
+                            <asp:ListItem Value="文体生活" Text="文体生活" />
+                            <asp:ListItem Value="系统帮助" Text="系统帮助" />
+                        </asp:DropDownList>
+                    </div>
+                </div>
+
+                <div class="um-gv-wrap">
+                    <asp:GridView ID="gvArticles" runat="server" AutoGenerateColumns="False" AllowPaging="True" PageSize="8"
+                        CssClass="um-gv" Width="100%" GridLines="None" EmptyDataText="当前分类下暂无日志数据"
+                        OnPageIndexChanging="gvArticles_PageIndexChanging" PagerStyle-CssClass="um-gv-pager">
+                        <Columns>
+                            <asp:BoundField DataField="Id" HeaderText="ID" ItemStyle-Width="56px" />
+                            <asp:TemplateField HeaderText="日志标题">
+                                <ItemTemplate>
+                                    <a class="um-gv-link" href='<%# "Comment.aspx?id=" + Eval("Id") %>'><%#: Eval("Title") %></a>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                            <asp:BoundField DataField="Category" HeaderText="分类" ItemStyle-Width="90px" />
+                            <asp:BoundField DataField="AuthorDisplay" HeaderText="作者" ItemStyle-Width="110px" />
+                            <asp:BoundField DataField="ReadCount" HeaderText="阅读" ItemStyle-Width="70px" />
+                            <asp:BoundField DataField="LikesCount" HeaderText="点赞" ItemStyle-Width="70px" />
+                            <asp:BoundField DataField="CreateTime" HeaderText="发布时间" DataFormatString="{0:yyyy-MM-dd HH:mm}" ItemStyle-Width="145px" />
+                            <asp:TemplateField HeaderText="操作" ItemStyle-Width="80px">
+                                <ItemTemplate>
+                                    <a class="um-action-link" href='<%# "Publish.aspx?id=" + Eval("Id") %>'>修改</a>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                        </Columns>
+                    </asp:GridView>
+                </div>
+
+                <div class="um-dv-block">
+                    <div class="um-dv-title">站点核心数据概览（DetailsView 数据绑定展示）</div>
+                    <asp:DetailsView ID="dvSiteStats" runat="server" AutoGenerateRows="False" CssClass="um-dv" Width="100%" GridLines="None" EmptyDataText="暂无统计数据">
+                        <Fields>
+                            <asp:BoundField DataField="ArticleCount" HeaderText="日志总数（篇）" HeaderStyle-Width="240px" />
+                            <asp:BoundField DataField="UserCount" HeaderText="用户总数（人）" HeaderStyle-Width="240px" />
+                            <asp:BoundField DataField="CommentCount" HeaderText="评论总数（条）" HeaderStyle-Width="240px" />
+                            <asp:BoundField DataField="LikeCount" HeaderText="点赞记录数（条）" HeaderStyle-Width="240px" />
+                        </Fields>
+                    </asp:DetailsView>
                 </div>
             </section>
 

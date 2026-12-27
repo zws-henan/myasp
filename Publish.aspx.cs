@@ -81,11 +81,12 @@ namespace myasp
             }
 
             string safeContent = SecurityHelper.SanitizeRichTextHtml(content);
+            string category = ArticleCategories.Normalize(ddlCategory.SelectedValue);
             var repo = new ArticleRepository();
 
             if (editingId > 0)
             {
-                bool ok = repo.UpdateArticle(editingId, currentUser.Id, currentUser.IsManager, title, safeContent);
+                bool ok = repo.UpdateArticle(editingId, currentUser.Id, currentUser.IsManager, title, safeContent, category);
                 if (!ok)
                 {
                     ShowNotice("保存失败：日志不存在或你没有修改权限（仅管理员或日志发布人可修改）。", "notice-error");
@@ -96,7 +97,7 @@ namespace myasp
                 return;
             }
 
-            int newId = repo.CreateArticle(currentUser.Id, title, safeContent);
+            int newId = repo.CreateArticle(currentUser.Id, title, safeContent, category);
             Response.Redirect("Comment.aspx?id=" + newId, true);
         }
 
@@ -127,6 +128,7 @@ namespace myasp
                 {
                     txtTitle.Text = string.Empty;
                     txtContent.Text = string.Empty;
+                    SelectCategory(ArticleCategories.Default);
                 }
                 return;
             }
@@ -172,7 +174,18 @@ namespace myasp
             {
                 txtTitle.Text = article.Title ?? string.Empty;
                 txtContent.Text = article.Content ?? string.Empty;
+                SelectCategory(article.Category);
             }
+        }
+
+        private void SelectCategory(string category)
+        {
+            string value = string.IsNullOrWhiteSpace(category) ? ArticleCategories.Default : category.Trim();
+            if (ddlCategory.Items.FindByValue(value) == null)
+            {
+                ddlCategory.Items.Add(new System.Web.UI.WebControls.ListItem(value, value));
+            }
+            ddlCategory.SelectedValue = value;
         }
 
         private void ShowNotice(string message, string cssClass)

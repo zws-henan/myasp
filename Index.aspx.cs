@@ -38,6 +38,13 @@ namespace myasp
                     pager.CurrentPageIndex = pageIndex;
                 }
 
+                string queryCat = Request.QueryString["cat"] ?? string.Empty;
+                if (ddlCategoryFilter.Items.FindByValue(queryCat) != null)
+                {
+                    ddlCategoryFilter.SelectedValue = queryCat;
+                }
+                txtKeyword.Text = Request.QueryString["kw"] ?? string.Empty;
+
                 BindArticles();
                 if (string.Equals(Request.QueryString["onlyNormalUser"], "1", StringComparison.Ordinal))
                 {
@@ -91,6 +98,22 @@ namespace myasp
             {
                 BindArticles();
             }
+        }
+
+        protected void btnFilterSearch_Click(object sender, EventArgs e)
+        {
+            if (currentUser == null) return;
+            pager.CurrentPageIndex = 1;
+            BindArticles();
+        }
+
+        protected void btnFilterReset_Click(object sender, EventArgs e)
+        {
+            if (currentUser == null) return;
+            ddlCategoryFilter.SelectedValue = string.Empty;
+            txtKeyword.Text = string.Empty;
+            pager.CurrentPageIndex = 1;
+            BindArticles();
         }
 
         protected void btnExecuteDelete_Click(object sender, EventArgs e)
@@ -188,8 +211,11 @@ namespace myasp
 
         private void BindArticles()
         {
+            string category = ddlCategoryFilter.SelectedValue ?? string.Empty;
+            string keyword = (txtKeyword.Text ?? string.Empty).Trim();
+
             var repository = new ArticleRepository();
-            int total = repository.GetArticleCount();
+            int total = repository.GetArticleCount(category, keyword);
             pager.RecordCount = total;
 
             int maxPage = Math.Max(1, pager.PageCount);
@@ -203,11 +229,14 @@ namespace myasp
             }
 
             int offset = (pager.CurrentPageIndex - 1) * pager.PageSize;
-            List<ArticleListItem> articles = repository.GetPagedArticles(offset, pager.PageSize, currentUser.Id);
+            List<ArticleListItem> articles = repository.GetPagedArticles(offset, pager.PageSize, currentUser.Id, category, keyword);
             rptArticles.DataSource = articles;
             rptArticles.DataBind();
             pnlEmpty.Visible = articles.Count == 0;
             lblTotalCount.Text = total.ToString();
+
+            bool hasFilter = category.Length > 0 || keyword.Length > 0;
+            lblFilterTip.Text = hasFilter ? "筛选后共匹配 " + total + " 篇日志" : string.Empty;
         }
 
         private void ShowNotice(string message, string cssClass)

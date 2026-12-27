@@ -90,6 +90,8 @@
     <Content Include="Handlers\ToggleLike.ashx" />
     <Content Include="Handlers\AiChat.ashx" />
     <Content Include="Database\AddLikes.sql" />
+    <Content Include="Database\AddCategoryAndForeignKeys.sql" />
+    <Content Include="database.sql" />
     <Content Include="css\likes.css" />
     <Content Include="css\center.css" />
     <Content Include="js\likes.js" />
@@ -118,6 +120,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\ArticleListItem.cs" />
+    <Compile Include="Models\ArticleCategories.cs" />
     <Compile Include="Models\CommentItem.cs" />
     <Compile Include="Models\ReplyItem.cs" />
     <Compile Include="Models\CenterItem.cs" />

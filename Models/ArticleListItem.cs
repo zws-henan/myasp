@@ -8,6 +8,8 @@ namespace myasp.Models
 
         public string Title { get; set; }
 
+        public string Category { get; set; }
+
         public string Content { get; set; }
 
         public DateTime? CreateTime { get; set; }
@@ -38,5 +40,16 @@ namespace myasp.Models
                 return string.IsNullOrWhiteSpace(AuthorAccount) ? "用户已注销" : AuthorAccount;
             }
         }
+    }
+
+    public class SiteStats
+    {
+        public int ArticleCount { get; set; }
+
+        public int UserCount { get; set; }
+
+        public int CommentCount { get; set; }
+
+        public int LikeCount { get; set; }
     }
 }
